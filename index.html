@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガーデニングサークル</title>
+
+<style>
+body {
+    font-family: sans-serif;
+    text-align: center;
+    padding: 30px;
+    background-color: #f0fff0;
+}
+
+
+
+.button-container {
+    display: grid;
+    grid-template-columns: repeat(2, 250px);
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+button {
+    width: 250px;
+    padding: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* 花 */
+.flower {
+    background-color: #ffb6c1;
+    color: #333;
+}
+
+.flower:hover {
+    background-color: #ff9eb0;
+}
+
+/* 野菜 */
+.vegetable {
+    background-color: #90ee90;
+    color: #333;
+}
+
+.vegetable:hover {
+    background-color: #7bd67b;
+}
+
+#description {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    min-height: 150px;
+    text-align: left;
+    line-height: 1.8;
+    background-color: #fafafa;
+
+}
+</style>
+</head>
+
+<body>
+
+<h1>北九州自由高等学院</h1>
+<h2>🌱 ガーデニングサークル</h2>
+<h3>農作物一覧</h3>
+
+<h3>🌸 花</h3>
+<div class="button-container">
+    <button class="flower" onclick="showDescription(1)">ジニア</button>
+    <button class="flower" onclick="showDescription(2)">ネモフィラ</button>
+    <button class="flower" onclick="showDescription(3)">ひまわり</button>
+</div>
+
+<h3>🥬 野菜</h3>
+<div class="button-container">
+    <button class="vegetable" onclick="showDescription(4)">トウモロコシ</button>
+    <button class="vegetable" onclick="showDescription(5)">ピーマン</button>
+    <button class="vegetable" onclick="showDescription(6)">枝豆①</button>
+    <button class="vegetable" onclick="showDescription(7)">枝豆②</button>
+    <button class="vegetable" onclick="showDescription(8)">茄子</button>
+    <button class="vegetable" onclick="showDescription(9)">ミニトマト</button>
+</div>
+
+<h3>📖 作物の説明</h3>
+<div id="description">
+    作物名を選択してください。
+</div>
+
+<br>
+
+<img id="cropImage"
+     src=""
+     alt="作物の写真"
+     style="display:none; max-width:400px; width:100%; border-radius:10px;">
+
+<script>
+function showDescription(num) {
+    const texts = {
+        1: `【ジニア】
+        <br><br>
+        植える時期：4月下旬～6月　ベストタイミング!!
+        <br>
+        育つ時期：5月～11月ごろです
+        <br><br>
+        おすすめ観光地
+        <br>
+        ① 海の中道海浜公園
+        <br>
+        ② くじゅう花公園
+        <br>
+        ③ 山中湖花の都公園`,
+
+        2: `【ネモフィラ】
+        <br><br>
+        植える時期：種から育てる場合　9月下旬～11月
+        <br>
+                　苗から育てる場合　２月〜４月
+        <br>
+        発芽・成長：秋〜冬
+        <br>
+        開花：3月～5月
+        <br>
+        花が終わる時期：初夏
+        <br><br>
+        おすすめ観光地
+        <br>
+        ① 海の中道海浜公園（福岡県福岡市）
+        <br>
+        ②グリーンパーク（福岡県北九州市）`,
+
+        3: `【ひまわり】
+        <br><br>
+        種まき〜開花：4月～6月
+        <br>
+        十分に暖かくなった時期に種をまくと、約60~80日後（７月~9月）に見事な花を咲かせます!!
+        <br><br>
+        おすすめ観光地
+        <br>
+        ① のこのしまアイランドパーク（福岡県福岡市）
+        <br>
+        ②道の駅　大任桜街道（福岡県大任町）`,
+
+        4: `【トウモロコシ】
+        <br><br>
+        種まき時期：4月～5月
+        <br>
+        収穫時期：6月～9月　暑さに強い!!
+        <br><br>
+        🍽️おすすめのレシピ
+        <br>
+        ゆでて食べると甘くておいしいのでお勧めです。`,
+
+        5: `【ピーマン】
+        <br><br>
+        植え付け時期：5月上旬
+        <br>
+        収穫時期：6月～10月
+        <br><br>
+        🍽️おすすめのレシピ
+        <br>
+        ピーマンの肉詰め　おひたし　青椒肉絲`,
+
+        6: `【枝豆①】
+        <br><br>
+        種まき時期：4月下旬～6月
+        <br>
+        収穫時期：7月～9月
+        <br><br>
+        🍽️おすすめのレシピ
+        <br>
+        枝豆のぱりぱりチーズ`,
+
+        7: `【枝豆②】
+        <br><br>
+        種まき時期：４月〜６月が一般地では植える時期として適切です。
+        <br>
+        収穫時期：７月〜９月が良いとされています。
+        <br>
+            　　種まきから約70~90日、花が咲いてから約40~50日が目安です。
+        <br><br>
+        🍻ビールが進む絶品おつまみ料理　枝豆ガーリック
+        <br>
+        材料：枝豆（冷凍，さや付き）　150g
+        <br>
+        　　　ニンニク　１片　　鷹の爪輪切り　小さじ1/4
+        <br>
+        　　　塩　小さじ1/2　　粗挽き黒こしょう　小さじ1/4
+        <br>
+        　　　オリーブオイル　大さじ１`,
+
+        8: `【ナス】
+        <br><br>
+        植え付け時期：4月下旬～5月中旬
+        <br>
+        収穫時期：夏ナス　６〜８月　成長が早く頻繁に収穫
+        <br>
+        　　　　　秋ナス　９〜１０月　８月ごろに剪定（枝の切り落とし）を行うことで、皮が柔らかく美味しい秋ナスが収穫できます。
+        <br><br>
+        🍽️おすすめのレシピ
+        <br>
+        ナスの甘辛豚バラ巻き
+        <br>
+        材料：ナス　2本(200g)　　豚バラ薄切り肉　200g
+        <br>
+        醤油、みりん、酒　各大さじ１　　砂糖　大さじ1/2`,
+
+        9: `【ミニトマト】
+         <br><br>
+        植え付け時期：4月～5月 
+        <br>
+        収穫時期：6月～９月　水をやりすぎない方が甘い実になりやすいです!!
+        <br><br>
+        🍽️おすすめのレシピ
+        <br>
+        カプレーゼ、サラダ、ミニトマトのマリネ`,
+    };
+
+    document.getElementById("description").innerHTML = texts[num];
+
+const images = {
+    1: "images/zinnia.jpg",
+    2: "images/nemophila.jpg",
+    3: "images/sunflower.jpg",
+    4: "images/corn.jpg",
+    5: "images/pepper.jpg",
+    6: "images/edamame1.jpg",
+    7: "images/edamame2.jpg",
+    8: "images/eggplant.jpg",
+    9: "images/tomato.jpg"
+};
+
+const img = document.getElementById("cropImage");
+img.src = images[num];
+img.style.display = "block";
+}
+</script>
+
+</body>
+</html>
